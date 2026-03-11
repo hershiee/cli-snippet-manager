@@ -1,5 +1,4 @@
-# Ye file ab sirf imports hai
-# Aage yahan SnippetManager class aayegi
+
 import json
 import os
 from models.snippet import Snippet
