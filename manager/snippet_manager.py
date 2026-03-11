@@ -57,3 +57,22 @@ class SnippetManager:
 
 
 
+    def add(self, title, code, language, tags=None):
+        """Create and save a new snippet."""
+        snippet = Snippet(title=title, code=code, language=language, tags=tags)
+        self.snippets.append(snippet)
+        self._save()
+        print(f"\n✅ Snippet '{title}' saved with ID: {snippet.id}")
+        return snippet
+
+
+
+    def _find_by_id(self, snippet_id):
+        """Helper: find a snippet by ID. Returns None if not found."""
+        for snippet in self.snippets:
+            if snippet.id == snippet_id:
+                return snippet
+        print(f"\n❌ No snippet found with ID: {snippet_id}")
+        return None
+
+
