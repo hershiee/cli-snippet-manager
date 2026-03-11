@@ -124,3 +124,30 @@ class SnippetManager:
             self.snippets.remove(snippet)
             self._save()
             print(f"\n🗑️  Snippet '{snippet.title}' deleted.")
+
+
+
+    def stats(self):
+        """Snippet collection ki summary dikhao"""
+        if not self.snippets:
+            print("\n📭 No snippets saved yet.")
+            return
+
+        # har language ke snippets count karo
+        lang_count = {}
+        all_tags = []
+
+        for s in self.snippets:
+            lang_count[s.language] = lang_count.get(s.language, 0) + 1
+            all_tags.extend(s.tags)
+
+        print("\n📊 Your Snippet Collection Stats")
+        print("=" * 40)
+        print(f"  Total snippets : {len(self.snippets)}")
+        print(f"  Languages used : {len(lang_count)}")
+        print(f"  Total tags     : {len(set(all_tags))} unique")
+        print("\n  By language:")
+        for lang, count in sorted(lang_count.items(), key=lambda x: -x[1]):
+            bar = "█" * count
+            print(f"    {lang:<12} {bar} ({count})")
+        print("=" * 40)
