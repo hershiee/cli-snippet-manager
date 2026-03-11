@@ -70,3 +70,17 @@ class Snippet:
             snippet_id=data["id"],
             created_at=data["created_at"]
         )
+
+    def matches_search(self, query):
+        """Check if this snippet matches a search query.
+
+        Searches across: title, language, tags, and even the code itself.
+        Case-insensitive so 'python' matches 'Python'.
+        """
+        query = query.lower()
+        return (
+                query in self.title.lower() or
+                query in self.language.lower() or
+                query in self.code.lower() or
+                any(query in tag.lower() for tag in self.tags)  # check each tag
+        )
