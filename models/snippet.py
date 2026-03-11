@@ -1,10 +1,6 @@
 """
-CLI Code Snippet Manager
-========================
-A personal offline tool to save, tag, search, and copy code snippets.
-Built with: OOP, argparse, JSON file I/O, and search filtering.
-
-Author: Harshita Gupta!
+Snippet data model.
+Represents a single code snippet with serialization and search methods.
 """
 
 
@@ -84,3 +80,16 @@ class Snippet:
                 query in self.code.lower() or
                 any(query in tag.lower() for tag in self.tags)  # check each tag
         )
+
+    def display(self, show_code=True):
+        """Pretty-print this snippet to the terminal."""
+        print("\n" + "=" * 55)
+        print(f"  📌 [{self.id}] {self.title}")
+        print(f"  🔤 Language : {self.language.capitalize()}")
+        print(f"  🏷️  Tags     : {', '.join(self.tags) if self.tags else 'none'}")
+        print(f"  📅 Saved    : {self.created_at[:10]}")
+        if show_code:
+            print("  " + "-" * 51)
+            for line in self.code.splitlines():
+                print(f"  {line}")
+        print("=" * 55)
