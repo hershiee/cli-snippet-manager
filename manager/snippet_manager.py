@@ -1,2 +1,59 @@
 # Ye file ab sirf imports hai
 # Aage yahan SnippetManager class aayegi
+import json
+import os
+from models.snippet import Snippet
+
+class SnippetManager:
+    """Manages a collection of Snippet objects with file persistence."""
+
+    def __init__(self, storage_file="snippets.json"):
+        """
+        storage_file: path to the JSON file where snippets are saved.
+        We store it in the user's home directory so it works anywhere.
+        """
+        # os.path.expanduser("~") gives us the home directory cross-platform
+        # e.g., /home/alice on Linux, C:\\Users\\alice on Windows
+        home = os.path.expanduser("~")
+        self.storage_file = os.path.join(home, ".snippet_manager", storage_file)
+
+        # Create the directory if it doesn't exist yet
+        os.makedirs(os.path.dirname(self.storage_file), exist_ok=True)
+
+        # Load existing snippets from disk into memory
+        self.snippets = self._load()
+
+
+
+    def _load(self):
+        """Load snippets from JSON file → list of Snippet objects.
+
+        The leading underscore (_load) is a Python convention meaning
+        "this is a private method, only used inside this class".
+        """
+        if not os.path.exists(self.storage_file):
+            return []  # No file yet = no snippets = empty list
+
+        try:
+            with open(self.storage_file, "r") as f:
+                data = json.load(f)  # Parse JSON string → Python list of dicts
+            # Rebuild each dict back into a Snippet object
+            return [Snippet.from_dict(item) for item in data]
+        except (json.JSONDecodeError, KeyError) as e:
+            print(f"⚠️  Warning: Could not load snippets file ({e}). Starting fresh.")
+            return []
+
+
+
+    def _save(self):
+        """Save all Snippet objects → JSON file.
+
+        Called automatically after any add/delete/edit operation.
+        """
+        with open(self.storage_file, "w") as f:
+            # Convert each Snippet object to a dict, then dump as JSON
+            json.dump([s.to_dict() for s in self.snippets], f, indent=2)
+            # indent=2 makes the JSON human-readable (pretty-printed)
+
+
+
