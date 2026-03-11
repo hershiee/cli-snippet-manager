@@ -76,3 +76,51 @@ class SnippetManager:
         return None
 
 
+
+    def list_all(self, language=None):
+        """List all snippets, optionally filtered by language."""
+        results = self.snippets
+
+        if language:
+            results = [s for s in results if s.language == language.lower()]
+
+        if not results:
+            print("\n📭 No snippets found.")
+            return
+
+        print(f"\n📚 {len(results)} snippet(s) found:\n")
+        for snippet in results:
+            snippet.display(show_code=False)  # List view: no code, just metadata
+
+
+
+
+
+    def search(self, query):
+        """Search snippets by keyword (title, tag, language, or code)."""
+        results = [s for s in self.snippets if s.matches_search(query)]
+
+        if not results:
+            print(f"\n🔍 No snippets matched '{query}'.")
+            return
+
+        print(f"\n🔍 {len(results)} result(s) for '{query}':\n")
+        for snippet in results:
+            snippet.display(show_code=False)
+
+
+
+    def view(self, snippet_id):
+        """View a single snippet with full code."""
+        snippet = self._find_by_id(snippet_id)
+        if snippet:
+            snippet.display(show_code=True)
+
+
+    def delete(self, snippet_id):
+        """Delete a snippet by ID."""
+        snippet = self._find_by_id(snippet_id)
+        if snippet:
+            self.snippets.remove(snippet)
+            self._save()
+            print(f"\n🗑️  Snippet '{snippet.title}' deleted.")
